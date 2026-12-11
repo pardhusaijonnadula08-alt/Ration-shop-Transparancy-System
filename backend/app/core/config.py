@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     DB_USER: str = "root"
     DB_PASSWORD: str = ""
     DB_NAME: str = "ration_shop_db"
+    DB_SSL_CA: str = ""
 
     # JWT settings (used in Phase 2 authentication)
     JWT_SECRET_KEY: str = "replace-with-a-secure-random-secret-key"
@@ -44,7 +45,7 @@ class Settings(BaseSettings):
 
     @property
     def sqlalchemy_database_uri(self) -> str:
-        """Build an escaped SQLAlchemy PyMySQL connection URI for MySQL 8."""
+        """Build an escaped SQLAlchemy PyMySQL connection URI."""
         encoded_user = quote_plus(self.DB_USER)
         encoded_password = quote_plus(self.DB_PASSWORD)
         return (
